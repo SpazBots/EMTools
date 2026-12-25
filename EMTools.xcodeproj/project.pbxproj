@@ -24,6 +24,7 @@
 		EE9850E71EA41C7A0082393D /* GCSViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE9850E61EA41C7A0082393D /* GCSViewController.swift */; };
 		EE9850E91EA41C900082393D /* UnitConversionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE9850E81EA41C900082393D /* UnitConversionViewController.swift */; };
 		EEB81F3E1E2FB9DD00563FE1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB81F3D1E2FB9DD00563FE1 /* AppDelegate.swift */; };
+		EEB81F511E2FB9DD00563FE1 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB81F501E2FB9DD00563FE1 /* SceneDelegate.swift */; };
 		EEB81F431E2FB9DD00563FE1 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EEB81F411E2FB9DD00563FE1 /* Main.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -46,6 +47,7 @@
 		EE9850E81EA41C900082393D /* UnitConversionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UnitConversionViewController.swift; sourceTree = "<group>"; };
 		EEB81F3A1E2FB9DD00563FE1 /* EMTools.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EMTools.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EEB81F3D1E2FB9DD00563FE1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		EEB81F501E2FB9DD00563FE1 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		EEB81F421E2FB9DD00563FE1 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		EEB81F491E2FB9DD00563FE1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -103,6 +105,7 @@
 			children = (
 				EE9850E11EA41BFA0082393D /* Sources */,
 				EEB81F3D1E2FB9DD00563FE1 /* AppDelegate.swift */,
+				EEB81F501E2FB9DD00563FE1 /* SceneDelegate.swift */,
 				EEB81F411E2FB9DD00563FE1 /* Main.storyboard */,
 				EE2912892219E95A00D9B16E /* Assets.xcassets */,
 				EE1352631F49FA1A008F56DC /* Launch Screen.storyboard */,
@@ -213,6 +216,7 @@
 				EE0CFC511EA5A72C00216FA9 /* CPOTViewController.swift in Sources */,
 				EE122F621FB6104300E6D113 /* PediatricsTableViewController.swift in Sources */,
 				EEB81F3E1E2FB9DD00563FE1 /* AppDelegate.swift in Sources */,
+				EEB81F511E2FB9DD00563FE1 /* SceneDelegate.swift in Sources */,
 				EE122F641FB610DC00E6D113 /* PediatricNormalVitalsTableViewController.swift in Sources */,
 				EE0CFC4F1EA5A70600216FA9 /* MAPCPPViewController.swift in Sources */,
 				EE0CFC4D1EA5A6B700216FA9 /* IBWViewController.swift in Sources */,
