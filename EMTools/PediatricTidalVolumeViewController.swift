@@ -50,9 +50,9 @@ class PediatricTidalVolumeViewController: UIViewController, UITextFieldDelegate 
     var tidalVolume: Double = 0.0
     let keyboardToolbar = UIToolbar()
     let flexBarButton = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-    let previousBarButton = UIBarButtonItem(title: "Previous", style: UIBarButtonItem.Style.plain, target: PediatricTidalVolumeViewController.self, action: #selector(PediatricTidalVolumeViewController.goToPreviousField))
-    let nextBarButton = UIBarButtonItem(title: "Next", style: UIBarButtonItem.Style.plain, target: PediatricTidalVolumeViewController.self, action: #selector(PediatricTidalVolumeViewController.goToNextField))
-    let doneBarButton = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.done, target: PediatricTidalVolumeViewController.self, action: #selector(PediatricTidalVolumeViewController.doneEditing))
+    lazy var previousBarButton: UIBarButtonItem = UIBarButtonItem(title: "Previous", style: UIBarButtonItem.Style.plain, target: self, action: #selector(PediatricTidalVolumeViewController.goToPreviousField))
+    lazy var nextBarButton: UIBarButtonItem = UIBarButtonItem(title: "Next", style: UIBarButtonItem.Style.plain, target: self, action: #selector(PediatricTidalVolumeViewController.goToNextField))
+    lazy var doneBarButton: UIBarButtonItem = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.done, target: self, action: #selector(PediatricTidalVolumeViewController.doneEditing))
 
     // MARK: - Actions
 
