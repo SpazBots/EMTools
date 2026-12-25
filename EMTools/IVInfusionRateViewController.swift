@@ -44,7 +44,7 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
         concentrationVolumeTextField.text = ""
         concentrationVolumeUnitSelectButton.setTitleWithOutAnimation(title: "ml")
         ivRateTimeUnitSelectButton.setTitleWithOutAnimation(title: "ml/hr")
-        ivRateLabel.text = "IV Infusion Rate: 0"
+        clearResult()
         dose = 0.0
         infusionTime = 0.0
         weight = 0.0
@@ -52,6 +52,19 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
         concentrationVolume = 0.0
         concentrationUnitSelectButton.isEnabled = true
         doseUnitSelectButton.isEnabled = true
+        weightTextField.isEnabled = true
+        weightUnitSelectButton.isEnabled = true
+        selectedDoseUnit = "mg"
+        selectedDoseTimeUnit = "min"
+        selectedWeightUnit = "kg"
+        selectedConcentrationUnit = "mg"
+        selectedConcentrationVolumeUnit = "ml"
+        selectedIvRateTimeUnit = "ml/hr"
+    }
+
+    /// Removes the result so that it never sits next to inputs it was not calculated from.
+    @objc func clearResult() {
+        ivRateLabel.text = "IV Infusion Rate: --"
     }
 
     @IBAction func clearButtonAction(_: Any) {
@@ -79,7 +92,7 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
         }
         weightTextField.isEnabled = weightSwitch.isOn
         weightUnitSelectButton.isEnabled = weightSwitch.isOn
-        //        calculate()
+        clearResult()
     }
 
     @IBAction func weightUnitSelectButtonAction(_: Any) {
@@ -148,9 +161,9 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
     var ivRateTime = 0.0
     let keyboardToolbar = UIToolbar()
     let flexBarButton = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-    let previousBarButton = UIBarButtonItem(title: "Previous", style: UIBarButtonItem.Style.plain, target: IVInfusionRateViewController.self, action: #selector(IVInfusionRateViewController.goToPreviousField))
-    let nextBarButton = UIBarButtonItem(title: "Next", style: UIBarButtonItem.Style.plain, target: IVInfusionRateViewController.self, action: #selector(IVInfusionRateViewController.goToNextField))
-    let doneBarButton = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.done, target: IVInfusionRateViewController.self, action: #selector(IVInfusionRateViewController.doneEditing))
+    lazy var previousBarButton: UIBarButtonItem = UIBarButtonItem(title: "Previous", style: UIBarButtonItem.Style.plain, target: self, action: #selector(IVInfusionRateViewController.goToPreviousField))
+    lazy var nextBarButton: UIBarButtonItem = UIBarButtonItem(title: "Next", style: UIBarButtonItem.Style.plain, target: self, action: #selector(IVInfusionRateViewController.goToNextField))
+    lazy var doneBarButton: UIBarButtonItem = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.done, target: self, action: #selector(IVInfusionRateViewController.doneEditing))
 
     // MARK: - Actions
 
@@ -179,7 +192,11 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
                 concentrationUnitSelectButton.isEnabled = false
             } else {
                 concentrationUnitSelectButton.isEnabled = true
-                selectedDoseUnit = title
+                // Units and mEq cannot be converted to a mass, so move the other field to a mass too.
+                if selectedConcentrationUnit == "Units" || selectedConcentrationUnit == "mEq" {
+                    concentrationUnitSelectButton.setTitleWithOutAnimation(title: title)
+                    selectedConcentrationUnit = title
+                }
             }
         case doseTimeUnitSelectButton:
             selectedDoseTimeUnit = title
@@ -197,7 +214,10 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
                 doseUnitSelectButton.isEnabled = false
             } else {
                 doseUnitSelectButton.isEnabled = true
-                selectedConcentrationUnit = title
+                if selectedDoseUnit == "Units" || selectedDoseUnit == "mEq" {
+                    doseUnitSelectButton.setTitleWithOutAnimation(title: title)
+                    selectedDoseUnit = title
+                }
             }
         case concentrationVolumeUnitSelectButton:
             selectedConcentrationVolumeUnit = title
@@ -206,7 +226,7 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
         default:
             break
         }
-        //        calculate()
+        clearResult()
     }
 
     func calculate() {
@@ -227,7 +247,7 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
         if weightSwitch.isOn {
             switch selectedWeightUnit {
             case "lbs":
-                weight = weight * 0.453597
+                weight = weight * 0.453592
             default:
                 break
             }
@@ -265,23 +285,21 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
         default:
             break
         }
+        guard dose > 0, weight > 0, concentration > 0, concentrationVolume > 0 else {
+            clearResult()
+            return
+        }
         var ivRate = dose * weight * infusionTime * concentrationVolume / concentration
 
-        if ivRate.isNaN {
-            ivRateLabel.text = "IV Infusion Rate: 0"
-        } else {
-            switch selectedIvRateTimeUnit {
-            case "ml/min":
-                ivRate = ivRate / 60
-            case "ml/hr":
-                _ = ivRate
-            case "ml/day":
-                ivRate = ivRate * 24
-            default:
-                break
-            }
-            ivRateLabel.text = "IV Infusion Rate: \(ivRate.rounded(toPlaces: 2))"
+        switch selectedIvRateTimeUnit {
+        case "ml/min":
+            ivRate = ivRate / 60
+        case "ml/day":
+            ivRate = ivRate * 24
+        default:
+            break
         }
+        ivRateLabel.text = "IV Infusion Rate: \(ivRate.resultText)"
     }
 
     @objc func goToPreviousField(_: Any?) {
@@ -336,6 +354,10 @@ class IVInfusionRateViewController: UIViewController, UITextFieldDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         addBarButtons()
+        clearResult()
+        for field in [doseTextField, weightTextField, concentrationDoseTextField, concentrationVolumeTextField] {
+            field?.addTarget(self, action: #selector(clearResult), for: .editingChanged)
+        }
         doseTextField.delegate = self
         weightTextField.delegate = self
         concentrationDoseTextField.delegate = self

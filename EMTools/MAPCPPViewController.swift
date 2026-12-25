@@ -33,6 +33,7 @@ class MAPCPPViewController: UIViewController, UITextFieldDelegate {
     }
 
     @IBAction func mapTextFieldEditingDidEnd(_ sender: Any) {
+        map = mapTextField.integer
         calculateCPP()
     }
 
@@ -65,15 +66,16 @@ class MAPCPPViewController: UIViewController, UITextFieldDelegate {
     var cpp: Int = 0
     let keyboardToolbar = UIToolbar()
     let flexBarButton = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
-    let previousBarButton = UIBarButtonItem(title: "Previous", style: UIBarButtonItem.Style.plain, target: MAPCPPViewController.self, action: #selector(MAPCPPViewController.goToPreviousField))
-    let nextBarButton = UIBarButtonItem(title: "Next", style: UIBarButtonItem.Style.plain, target: MAPCPPViewController.self, action: #selector(MAPCPPViewController.goToNextField))
-    let doneBarButton = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.done, target: MAPCPPViewController.self, action: #selector(MAPCPPViewController.doneEditing))
+    lazy var previousBarButton: UIBarButtonItem = UIBarButtonItem(title: "Previous", style: UIBarButtonItem.Style.plain, target: self, action: #selector(MAPCPPViewController.goToPreviousField))
+    lazy var nextBarButton: UIBarButtonItem = UIBarButtonItem(title: "Next", style: UIBarButtonItem.Style.plain, target: self, action: #selector(MAPCPPViewController.goToNextField))
+    lazy var doneBarButton: UIBarButtonItem = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.done, target: self, action: #selector(MAPCPPViewController.doneEditing))
 
     // MARK: - View Life Cycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
         addBarButtons()
+        calculateCPP()
         systolicTextField.delegate = self
         diastolicTextField.delegate = self
         icpTextField.delegate = self
@@ -92,12 +94,20 @@ class MAPCPPViewController: UIViewController, UITextFieldDelegate {
     // MARK: - Actions
 
     func calculateCPP() {
+        guard map > 0 else {
+            cppLabel.text = "--"
+            return
+        }
         icp = icpTextField.integer
         cpp = map - icp
         cppLabel.text = "\(cpp)"
     }
 
     func calculateMAP() {
+        // Keep a MAP that was typed by hand unless the blood pressure actually changed.
+        guard systolicTextField.integer != systolic || diastolicTextField.integer != diastolic else {
+            return
+        }
         systolic = systolicTextField.integer
         diastolic = diastolicTextField.integer
         map = ((2 * diastolic) + systolic) / 3

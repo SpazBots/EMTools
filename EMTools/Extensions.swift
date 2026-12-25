@@ -43,7 +43,9 @@ extension UITextField {
 
 extension UITextField {
     var double: Double {
-        Double(text ?? "") ?? 0.0
+        // The decimal pad types the region's separator, which Double() does not accept when it is a comma.
+        let separator = Locale.current.decimalSeparator ?? "."
+        return Double((text ?? "").replacingOccurrences(of: separator, with: ".")) ?? 0.0
     }
 }
 
@@ -73,5 +75,16 @@ extension Double {
     func rounded(toPlaces places: Int) -> Double {
         let divisor = pow(10.0, Double(places))
         return (self * divisor).rounded() / divisor
+    }
+}
+
+extension Double {
+    /// Two decimal places, or three significant digits below 0.1 so that a small dose never shows as zero.
+    var resultText: String {
+        guard self > 0, self < 0.1 else {
+            return "\(rounded(toPlaces: 2))"
+        }
+        let places = 2 - Int(log10(self).rounded(.down))
+        return String(format: "%.\(places)f", self)
     }
 }
